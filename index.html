@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les Paniers d'Amandine</title>
+  <meta name="description" content="Paniers gourmands locaux : petit-déjeuner, brasseur, vigneron, romantique, solutions Airbnb et abonnements.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#fbf6ef;
+      --paper:#f3e6d4;
+      --gold:#b88a43;
+      --brown:#2c2119;
+      --text:#2a241f;
+      --muted:#76695d;
+      --white:#fffaf4;
+      --shadow:0 22px 60px rgba(60,40,20,.16);
+      --radius:28px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,sans-serif;
+      color:var(--text);
+      background:
+      radial-gradient(circle at 10% 0%, rgba(184,138,67,.16), transparent 34%),
+      linear-gradient(180deg,var(--cream),#fff);
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1160px,92vw);margin:auto}
+    .nav{
+      position:sticky;top:0;z-index:10;
+      background:rgba(251,246,239,.92);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(184,138,67,.18);
+    }
+    .nav-inner{height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:13px;font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:700}
+    .brand img{width:58px;height:58px;border-radius:50%;object-fit:contain;background:white}
+    .links{display:flex;align-items:center;gap:20px;font-size:14px;font-weight:700;color:#55483e}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:14px 20px;border-radius:999px;
+      background:var(--brown);color:white;font-weight:800;
+      box-shadow:0 12px 28px rgba(44,33,25,.18);
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn.gold{background:var(--gold)}
+    .hero{padding:70px 0 54px}
+    .hero-grid{display:grid;grid-template-columns:1fr .9fr;gap:56px;align-items:center}
+    .eyebrow{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+    h1,h2,h3{font-family:"Cormorant Garamond",serif;margin:0;line-height:.98}
+    h1{font-size:clamp(54px,7vw,92px);margin:18px 0 20px}
+    h1 span{display:block;font-family:Parisienne,cursive;color:var(--gold);font-weight:400;font-size:.78em}
+    .lead{font-size:20px;line-height:1.75;color:var(--muted);max-width:640px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .hero-card{
+      background:linear-gradient(145deg,#fff,var(--paper));
+      border:1px solid rgba(184,138,67,.25);
+      border-radius:34px;padding:28px;box-shadow:var(--shadow);
+    }
+    .hero-card img{
+      aspect-ratio:1/1;
+      object-fit:contain;
+      background:#fff;
+      border-radius:26px;
+      padding:22px;
+      border:1px solid rgba(184,138,67,.14);
+    }
+    section{padding:70px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:34px}
+    h2{font-size:clamp(38px,5vw,64px)}
+    .section-head p{margin:0;color:var(--muted);line-height:1.65;max-width:500px}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+    .card{
+      background:var(--white);
+      border:1px solid rgba(184,138,67,.18);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:0 16px 42px rgba(60,40,20,.10);
+    }
+    .card img{
+      width:100%;
+      aspect-ratio:1/1.05;
+      object-fit:cover;
+      border-radius:22px;
+      background:#fff;
+    }
+    .card h3{font-size:32px;margin:18px 0 8px}
+    .card p{margin:0;color:var(--muted);line-height:1.6}
+    .price{
+      display:inline-flex;
+      margin-top:16px;
+      padding:10px 15px;
+      border-radius:999px;
+      background:#f1e2cd;
+      border:1px solid rgba(184,138,67,.26);
+      color:#4a351d;
+      font-weight:900;
+    }
+    .small-btn{
+      margin-top:14px;
+      display:inline-flex;
+      padding:11px 15px;
+      border-radius:999px;
+      background:var(--brown);
+      color:white;
+      font-weight:800;
+      font-size:14px;
+    }
+    .split{
+      display:grid;grid-template-columns:.95fr 1.05fr;gap:34px;align-items:center;
+      border-radius:36px;padding:26px;box-shadow:var(--shadow);
+      background:linear-gradient(135deg,#2c241d,#15110e);color:white;
+    }
+    .split.light{background:linear-gradient(135deg,#fffaf4,#f1dfc6);color:var(--text)}
+    .split img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+    .split.light img{aspect-ratio:4/5}
+    .split h2{color:inherit}
+    .script{font-family:Parisienne,cursive;color:#d5ad68;font-size:42px;margin:14px 0}
+    .split p{color:#efe6da;line-height:1.75}
+    .split.light p{color:var(--muted)}
+    .list{display:grid;gap:14px;margin:22px 0}
+    .item{background:#fff;border:1px solid rgba(184,138,67,.18);border-radius:20px;padding:16px 18px;color:var(--muted);line-height:1.55}
+    .item strong{display:block;color:var(--text);margin-bottom:5px}
+    .subs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .sub{
+      background:var(--white);
+      border:1px solid rgba(184,138,67,.18);
+      border-radius:28px;padding:26px;
+      box-shadow:0 16px 42px rgba(60,40,20,.10);
+    }
+    .sub h3{font-size:32px;margin-bottom:10px}
+    .sub p{color:var(--muted);line-height:1.65}
+    .order{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:22px;
+      background:var(--white);
+      border:1px solid rgba(184,138,67,.18);
+      border-radius:34px;padding:28px;box-shadow:var(--shadow);
+    }
+    .step{display:flex;gap:15px;background:white;border-radius:22px;border:1px solid rgba(184,138,67,.14);padding:18px}
+    .num{min-width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:white;font-weight:900}
+    .step span{color:var(--muted);line-height:1.55}
+
+    .reviews-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:24px;align-items:start}
+    .review-form,.reviews-panel{
+      background:var(--white);
+      border:1px solid rgba(184,138,67,.18);
+      border-radius:34px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+    .form-grid{display:grid;gap:14px}
+    label{font-weight:800;color:#4b3d32}
+    input,select,textarea{
+      width:100%;
+      border:1px solid rgba(184,138,67,.28);
+      border-radius:18px;
+      padding:14px 16px;
+      background:white;
+      color:var(--text);
+      font:inherit;
+      outline:none;
+    }
+    textarea{min-height:130px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,138,67,.12)}
+    .hint{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+    .reviews-list{display:grid;gap:16px}
+    .review{
+      background:white;
+      border:1px solid rgba(184,138,67,.16);
+      border-radius:22px;
+      padding:18px;
+    }
+    .review-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+    .review strong{color:var(--text)}
+    .stars{color:var(--gold);letter-spacing:.08em;font-weight:900;white-space:nowrap}
+    .review p{margin:0;color:var(--muted);line-height:1.65}
+    .review small{display:block;margin-top:10px;color:#8a7a6a;font-weight:700}
+    .gallery{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:18px}
+    .gallery img{width:100%;height:100%;min-height:260px;object-fit:cover;border-radius:24px;border:1px solid rgba(184,138,67,.18)}
+    .gallery .tall{grid-row:span 2}
+    .cta{text-align:center;background:linear-gradient(180deg,#fffaf4,#f1dfc6);border:1px solid rgba(184,138,67,.22);border-radius:42px;padding:56px 24px;box-shadow:var(--shadow)}
+    .cta img{width:120px;height:120px;border-radius:50%;object-fit:contain;background:white;margin:0 auto 18px}
+    .cta p{color:var(--muted);font-size:19px;line-height:1.7;max-width:690px;margin:18px auto 28px}
+    footer{text-align:center;color:#6d6256;padding:42px 0}
+    @media(max-width:1050px){
+      .links{display:none}
+      .hero-grid,.split{grid-template-columns:1fr}
+      .products{grid-template-columns:1fr 1fr}
+      .subs,.order,.reviews-wrap{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .gallery .tall{grid-row:auto}
+    }
+    @media(max-width:580px){
+      .products{grid-template-columns:1fr}
+      .actions .btn{width:100%}
+      h1{font-size:52px}
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="images/logo.jpg" alt="Logo Les Paniers d'Amandine">
+        <span>Les Paniers d’Amandine</span>
+      </a>
+      <div class="links">
+        <a href="#paniers">Paniers</a>
+        <a href="#airbnb">Meuble Airbnb</a>
+        <a href="#abonnements">Abonnements</a>
+        <a href="#commande">Commander</a>
+        <a href="#avis">Avis clients</a>
+        <a class="btn" href="https://www.instagram.com/Lespaniersdamandine" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Paniers gourmands • locaux • artisanaux</div>
+          <h1>Des boxs gourmandes prêtes à <span>sublimer chaque séjour</span></h1>
+          <p class="lead">
+            Des box gourmandes préparées avec soin : petit-déjeuner, brasseur, vigneron,
+            romantique et solutions autonomes pour les hôtes Airbnb.
+          </p>
+          <div class="actions">
+            <a class="btn gold" href="https://www.instagram.com/Lespaniersdamandine" target="_blank" rel="noopener">Commander sur Instagram</a>
+            <a class="btn" href="#paniers">Voir les paniers</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="images/logo.jpg" alt="Logo Les Paniers d'Amandine">
+        </div>
+      </div>
+    </section>
+
+    <section id="paniers">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nos paniers</h2>
+          <p>Nos 4 boxs signatures, préparées à la main avec soin, pour offrir une expérience gourmande et authentique.</p>
+        </div>
+        <div class="products">
+          <article class="card">
+            <img src="images/petit-dejeuner.jpg" alt="Panier Petit-déjeuner">
+            <h3>Petit-déjeuner</h3>
+            <p>Biscottes, confitures, miel, noix et douceurs pour un réveil gourmand.</p>
+            <div class="price">20 €</div><br>
+            <a class="small-btn" href="https://www.instagram.com/Lespaniersdamandine" target="_blank" rel="noopener">Commander</a>
+          </article>
+
+          <article class="card">
+            <img src="images/brasseur.jpg" alt="Panier du Brasseur">
+            <h3>Panier du Brasseur</h3>
+            <p>Bières artisanales, noix de l’Isère, terrines provençales, tapenades et toasts à tartiner.</p>
+            <div class="price">35 €</div><br>
+            <a class="small-btn" href="https://www.instagram.com/Lespaniersdamandine" target="_blank" rel="noopener">Commander</a>
+          </article>
+
+          <article class="card">
+            <img src="images/vigneron.jpg" alt="Panier du Vigneron">
+            <h3>Panier du Vigneron</h3>
+            <p>Vin, noix de l’Isère, terrines provençales, tapenades et accompagnements salés.</p>
+            <div class="price">45 €</div><br>
+            <a class="small-btn" href="https://www.instagram.com/Lespaniersdamandine" target="_blank" rel="noopener">Commander</a>
+          </article>
+
+          <article class="card">
+            <img src="images/romantique.jpg" alt="Panier Romantique">
+            <h3>Romantique</h3>
+            <p>Une box douce et personnalisée pour une soirée, une surprise ou un séjour à deux.</p>
+            <div class="price">35€</div><br>
+            <a class="small-btn" href="https://www.instagram.com/Lespaniersdamandine" target="_blank" rel="noopener">Commander</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="entreprises">
+      <div class="container split">
+        <img src="images/entreprise.jpg" alt="Paniers sur-mesure pour entreprises">
+        <div>
+          <div class="eyebrow">Sur-mesure</div>
+          <h2>Pour les entreprises</h2>
+          <div class="script">Un cadeau unique qui vous ressemble</div>
+          <p>
+            Remerciez vos clients, partenaires ou collaborateurs avec des paniers gourmands,
+            originaux et artisanaux. Idéal pour séminaires, inaugurations, fêtes, tombolas et jeux concours.
+          </p>
+          <a class="btn gold" href="https://www.instagram.com/Lespaniersdamandine" target="_blank" rel="noopener">Demander un devis</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="airbnb">
+      <div class="container split light">
+        <img src="images/meuble-airbnb.jpg" alt="Meuble Airbnb avec casiers">
+        <div>
+          <div class="eyebrow">Solution Airbnb</div>
+          <h2>Meuble de vente autonome</h2>
+          <div class="script">Plus de ventes, moins de gestion</div>
+          <p class="lead">
+            Proposez les paniers directement dans votre logement grâce à un meuble à casiers sécurisé.
+            Vos voyageurs scannent un QR code, paient en autonomie, puis reçoivent le code du casier.
+          </p>
+          <div class="list">
+            <div class="item"><strong>Paiement par QR code</strong>Le voyageur règle facilement depuis son téléphone.</div>
+            <div class="item"><strong>Code casier</strong>Après paiement, il reçoit le code pour récupérer sa box.</div>
+            <div class="item"><strong>Gestion simplifiée</strong>Une vente additionnelle pensée pour les loueurs Airbnb.</div>
+          </div>
+          <a class="btn gold" href="https://www.instagram.com/Lespaniersdamandine" target="_blank" rel="noopener">Demander le meuble</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="abonnements">
+      <div class="container">
+        <div class="section-head">
+          <h2>Abonnements hôtes Airbnb</h2>
+          <p>Gardez vos casiers remplis sans devoir gérer les stocks au quotidien.</p>
+        </div>
+        <div class="subs">
+          <article class="sub"><h3>Réassort régulier</h3><p>Renouvellement des box chaque semaine, toutes les deux semaines ou chaque mois.</p></article>
+          <article class="sub"><h3>Stock optimisé</h3><p>Adaptation selon votre taux d’occupation, la saison et vos ventes.</p></article>
+          <article class="sub"><h3>Gestion allégée</h3><p>Une expérience premium pour vos voyageurs avec peu de suivi pour vous.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commande">
+      <div class="container">
+        <div class="section-head">
+          <h2>Commander</h2>
+          <p>La commande se fait directement sur Instagram.</p>
+        </div>
+        <div class="order">
+          <div class="step"><div class="num">1</div><div><strong>Message Instagram</strong><br><span>Contactez @Lespaniersdamandine avec le panier souhaité.</span></div></div>
+          <div class="step"><div class="num">2</div><div><strong>Choix du panier</strong><br><span>Petit-déjeuner 20 €, Brasseur 35 €, Vigneron 45 €, Romantique 35€.</span></div></div>
+          <div class="step"><div class="num">3</div><div><strong>Personnalisation</strong><br><span>Occasion, message, goûts, produits ou budget spécifique.</span></div></div>
+          <div class="step"><div class="num">4</div><div><strong>Retrait ou livraison</strong><br><span>Les modalités sont confirmées ensemble selon la disponibilité.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head">
+          <h2>Avis clients</h2>
+          <p>Vous avez goûté l’un de nos paniers ? Laissez un avis pour partager votre expérience.</p>
+        </div>
+        <div class="reviews-wrap">
+          <form class="review-form" name="avis-clients" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
+            <input type="hidden" name="form-name" value="avis-clients">
+            <p style="display:none"><label>Ne pas remplir : <input name="bot-field"></label></p>
+            <div class="form-grid">
+              <div>
+                <label for="nom">Votre prénom</label>
+                <input id="nom" name="nom" type="text" placeholder="Ex : Marie" required>
+              </div>
+              <div>
+                <label for="panier">Panier testé</label>
+                <select id="panier" name="panier" required>
+                  <option value="">Choisir un panier</option>
+                  <option>Petit-déjeuner</option>
+                  <option>Panier du Brasseur</option>
+                  <option>Panier du Vigneron</option>
+                  <option>Romantique</option>
+                  <option>Panier sur-mesure</option>
+                </select>
+              </div>
+              <div>
+                <label for="note">Votre note</label>
+                <select id="note" name="note" required>
+                  <option value="5">★★★★★ — Excellent</option>
+                  <option value="4">★★★★☆ — Très bien</option>
+                  <option value="3">★★★☆☆ — Bien</option>
+                  <option value="2">★★☆☆☆ — Moyen</option>
+                  <option value="1">★☆☆☆☆ — Décevant</option>
+                </select>
+              </div>
+              <div>
+                <label for="message">Votre avis</label>
+                <textarea id="message" name="message" placeholder="Dites ce que vous avez aimé dans le panier…" required></textarea>
+              </div>
+              <button class="btn gold" type="submit">Envoyer mon avis</button>
+            </div>
+            <p class="hint">Les avis envoyés sont reçus dans Netlify Forms. Vous pouvez ensuite choisir ceux à publier sur le site.</p>
+          </form>
+
+          <div class="reviews-panel">
+            <div class="reviews-list" id="reviewsList">
+              <article class="review">
+                <div class="review-top"><strong>Claire</strong><span class="stars">★★★★★</span></div>
+                <p>Très belle présentation et produits délicieux. Le panier a fait son effet dès l’ouverture.</p>
+                <small>Panier Romantique</small>
+              </article>
+              <article class="review">
+                <div class="review-top"><strong>Julien</strong><span class="stars">★★★★★</span></div>
+                <p>Une super idée cadeau, soignée et locale. Je recommanderai sans hésiter.</p>
+                <small>Panier du Brasseur</small>
+              </article>
+              <article class="review">
+                <div class="review-top"><strong>Sophie</strong><span class="stars">★★★★★</span></div>
+                <p>Le petit-déjeuner était complet, gourmand et parfait pour un séjour Airbnb.</p>
+                <small>Petit-déjeuner</small>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerie">
+      <div class="container">
+        <div class="section-head">
+          <h2>Galerie</h2>
+          <p>Quelques exemples de compositions et présentations.</p>
+        </div>
+        <div class="gallery">
+          <img class="tall" src="images/galerie.jpg" alt="Plusieurs paniers">
+          <img src="images/brasseur-ouvert.jpg" alt="Panier du Brasseur ouvert">
+          <img class="tall" src="images/vigneron.jpg" alt="Panier du Vigneron">
+          <img src="images/petit-dejeuner.jpg" alt="Panier Petit-déjeuner">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container cta">
+        <img src="images/logo.jpg" alt="Logo Les Paniers d'Amandine">
+        <div class="eyebrow">Contact</div>
+        <h2>Envie d’un panier ?</h2>
+        <p>Écrivez-moi sur Instagram pour commander une box ou créer une composition sur-mesure.</p>
+        <a class="btn gold" href="https://www.instagram.com/Lespaniersdamandine" target="_blank" rel="noopener">@Lespaniersdamandine</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© Les Paniers d’Amandine — Paniers gourmands, locaux & artisanaux</div>
+  </footer>
+
+  <script>
+    const reviewForm = document.querySelector('form[name="avis-clients"]');
+    const reviewsList = document.getElementById('reviewsList');
+    const savedReviews = JSON.parse(localStorage.getItem('avisClients') || '[]');
+
+    function addReviewToPage(review){
+      const article = document.createElement('article');
+      article.className = 'review';
+      const stars = '★'.repeat(Number(review.note)) + '☆'.repeat(5 - Number(review.note));
+      article.innerHTML = `
+        <div class="review-top"><strong>${review.nom}</strong><span class="stars">${stars}</span></div>
+        <p>${review.message}</p>
+        <small>${review.panier}</small>
+      `;
+      reviewsList.prepend(article);
+    }
+
+    savedReviews.forEach(addReviewToPage);
+
+    if(reviewForm){
+      reviewForm.addEventListener('submit', function(){
+        const formData = new FormData(reviewForm);
+        const review = {
+          nom: String(formData.get('nom') || '').replace(/[<>]/g, ''),
+          panier: String(formData.get('panier') || '').replace(/[<>]/g, ''),
+          note: String(formData.get('note') || '5'),
+          message: String(formData.get('message') || '').replace(/[<>]/g, '')
+        };
+        const reviews = JSON.parse(localStorage.getItem('avisClients') || '[]');
+        reviews.unshift(review);
+        localStorage.setItem('avisClients', JSON.stringify(reviews.slice(0, 10)));
+      });
+    }
+  </script>
+</body>
+</html>
